@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: #f8f6ef;
+  color: #12372a;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+html.scroll-lock,
+html.scroll-lock body {
+  overflow: hidden;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+::selection {
+  background: #12372a;
+  color: #f8f6ef;
+}
+
+:focus-visible {
+  outline: 2px solid #c4a46b;
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+.shell {
+  width: min(1440px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    width: min(1440px, calc(100% - 6rem));
+  }
+}
+
+.display {
+  font-family: Manrope, "Avenir Next", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3e5146;
+}
+
+.field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(18, 55, 42, 0.22);
+  background: transparent;
+  padding: 0.85rem 0;
+  font-size: 1rem;
+  color: #12372a;
+  border-radius: 0;
+}
+
+.field:focus {
+  outline: none;
+  border-bottom-color: #12372a;
+}
+
+.field[aria-invalid='true'] {
+  border-bottom-color: #8c3a32;
+}
+
+textarea.field {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.route {
+  stroke-dasharray: 5 9;
+  animation: route-move 32s linear infinite;
+}
+
+@keyframes route-move {
+  to {
+    stroke-dashoffset: -420;
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1.8rem);
+    opacity: 0;
+  }
+}
+
+.scroll-line {
+  animation: scroll-line 1.8s ease-in-out infinite;
+}
+
+.chapter.is-active {
+  color: #c4a46b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route,
+  .scroll-line,
+  .zoom-img {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .route {
+    stroke-dasharray: none;
+  }
+
+  .group:hover .zoom-img {
+    transform: none;
+  }
+}
