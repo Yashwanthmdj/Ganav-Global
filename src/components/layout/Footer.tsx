@@ -4,6 +4,7 @@ import { categories } from '@/data/products'
 import { hasPublishedAddress, isEmail, telHref, addressLines } from '@/config/brand'
 import { useContent } from '@/lib/content'
 import { scrollPageTo } from '@/lib/scroll'
+import { Logo } from '@/components/brand/Logo'
 
 export function Footer() {
   const { brand } = useContent()
@@ -16,7 +17,7 @@ export function Footer() {
     <footer className="bg-ink text-ivory">
       <div className="shell grid gap-14 py-20 md:grid-cols-12">
         <div className="md:col-span-4">
-          <p className="font-display text-sm tracking-[0.18em]">{brand.name.toUpperCase()}</p>
+          <Logo light name={brand.name} />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory/75">{brand.shortDescription}</p>
           <p className="mt-8 text-sm text-gold">{brand.tagline}</p>
         </div>

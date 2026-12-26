@@ -33,7 +33,7 @@ export const seoDefaults: Record<string, { title: string; description: string }>
   '/certificates': {
     title: 'Certificates and compliance',
     description:
-      'Compliance documents for an Indian agricultural exporter. A certificate is marked verified only after the file is uploaded and reviewed.',
+      'ISO 9001:2015, FSSAI Central Licence, GST and Udyam MSME certificates of Ganav Global Export, Nagpur, India. View, download and verify each document.',
   },
   '/documents': {
     title: 'Document library',

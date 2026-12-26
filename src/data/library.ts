@@ -15,18 +15,6 @@ export interface Certificate {
 
 export const certificates: Certificate[] = [
   {
-    id: 'fssai',
-    title: 'FSSAI licence',
-    authority: 'Food Safety and Standards Authority of India',
-    number: null,
-    issued: null,
-    expires: null,
-    status: 'pending',
-    filePath: null,
-    note: 'The licence will be shown here only after the document is uploaded and marked verified. No number is displayed until then.',
-    sortOrder: 1,
-  },
-  {
     id: 'iec',
     title: 'Importer Exporter Code',
     authority: 'Directorate General of Foreign Trade',
@@ -87,18 +75,6 @@ export const certificates: Certificate[] = [
     sortOrder: 6,
   },
   {
-    id: 'iso',
-    title: 'ISO certification',
-    authority: 'Accredited certification body, once appointed',
-    number: null,
-    issued: null,
-    expires: null,
-    status: 'upon_request',
-    filePath: null,
-    note: 'ISO certification is not displayed as held. A certificate appears here only after upload and verification.',
-    sortOrder: 7,
-  },
-  {
     id: 'organic',
     title: 'Organic certification',
     authority: 'Approved organic certification body, where applicable',
@@ -123,6 +99,86 @@ export const certificates: Certificate[] = [
     sortOrder: 9,
   },
 ]
+
+/** Certificates held by the company, published from the original documents. */
+export interface VerifiedCertificate {
+  id: string
+  title: string
+  short: string
+  authority: string
+  number: string
+  issued: string
+  validity: string
+  scope: string
+  image: string
+  file: string
+  verifyUrl?: string
+  verifyLabel?: string
+}
+
+export const verifiedCertificates: VerifiedCertificate[] = [
+  {
+    id: 'iso-9001',
+    title: 'ISO 9001:2015 Quality Management System',
+    short: 'ISO 9001:2015',
+    authority: 'Audittech Certification Pvt. Ltd. · IAF / EGAC accredited',
+    number: 'E20261157556',
+    issued: '27 Nov 2026',
+    validity: 'Valid until 26 Nov 2029',
+    scope: 'Supply of moringa, beetroot, ashwagandha and shatavari powders and organic powders.',
+    image: '/certificates/ganav-iso-9001-2015.webp',
+    file: '/certificates/ganav-iso-9001-2015.pdf',
+    verifyUrl: 'https://www.iafcertsearch.org',
+    verifyLabel: 'Verify on IAF CertSearch',
+  },
+  {
+    id: 'fssai',
+    title: 'FSSAI Central Licence',
+    short: 'FSSAI',
+    authority: 'Food Safety and Standards Authority of India',
+    number: '11526999001401',
+    issued: '26 Nov 2026',
+    validity: 'Fee paid up to 25 Nov 2027',
+    scope: 'Wholesale of fruits and vegetables (incl. roots, tubers, nuts and seeds), egg products and prepared foods.',
+    image: '/certificates/ganav-fssai-licence.webp',
+    file: '/certificates/ganav-fssai-licence.pdf',
+    verifyUrl: 'https://foscos.fssai.gov.in',
+    verifyLabel: 'Verify on FoSCoS',
+  },
+  {
+    id: 'gst',
+    title: 'GST Registration Certificate',
+    short: 'GST',
+    authority: 'Goods and Services Tax, Government of India',
+    number: '27CDRPT2955D1Z1',
+    issued: '25 Nov 2026',
+    validity: 'Regular registration · no expiry',
+    scope: 'Principal place of business: Nagpur, Maharashtra.',
+    image: '/certificates/ganav-gst-registration.webp',
+    file: '/certificates/ganav-gst-registration.pdf',
+    verifyUrl: 'https://services.gst.gov.in/services/searchtp',
+    verifyLabel: 'Verify on GST portal',
+  },
+  {
+    id: 'udyam',
+    title: 'Udyam (MSME) Registration',
+    short: 'MSME · Udyam',
+    authority: 'Ministry of Micro, Small & Medium Enterprises',
+    number: 'UDYAM-MH-20-0384721',
+    issued: '25 Nov 2026',
+    validity: 'Permanent registration',
+    scope: 'Manufacture of fruit and vegetable powders, dehydrated and sun-dried produce, and processed foods.',
+    image: '/certificates/ganav-udyam-msme.webp',
+    file: '/certificates/ganav-udyam-msme.pdf',
+    verifyUrl: 'https://udyamregistration.gov.in',
+    verifyLabel: 'Verify on Udyam portal',
+  },
+]
+
+const verifiedIds = new Set(['fssai', 'iso', 'gst', 'udyam'])
+export function isCoveredByVerified(certificate: { id: string; title: string }) {
+  return verifiedIds.has(certificate.id) || /fssai|iso|gst|udyam|msme/i.test(certificate.title)
+}
 
 export const documentCategories = [
   'Company Profile',

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { Logo } from '@/components/brand/Logo'
 import { useContent } from '@/lib/content'
 import { lockScroll, unlockScroll } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
@@ -13,23 +14,6 @@ const links = [
   { to: '/documents', label: 'Documents' },
   { to: '/contact', label: 'Contact' },
 ]
-
-function Logo({ light, name }: { light: boolean; name: string }) {
-  const [first, ...rest] = name.split(' ')
-  return (
-    <Link to="/" className="flex items-center gap-3" aria-label={`${name}, home`}>
-      <span className={cn('grid h-9 w-9 place-items-center border', light ? 'border-ivory/40' : 'border-forest/20')}>
-        <span className="h-4 w-px bg-gold" />
-      </span>
-      <span className="leading-none">
-        <span className="block font-display text-[13px] tracking-[0.22em]">{first.toUpperCase()}</span>
-        <span className={cn('mt-1 block text-[9px] tracking-[0.18em]', light ? 'text-ivory/70' : 'text-mute')}>
-          {rest.join(' ').toUpperCase()}
-        </span>
-      </span>
-    </Link>
-  )
-}
 
 export function Navbar() {
   const location = useLocation()

@@ -1,3 +1,4 @@
+import { CertificationStrip } from '@/components/home/CertificationStrip'
 import { CinematicHero } from '@/components/home/CinematicHero'
 import { ExportProcess } from '@/components/home/ExportProcess'
 import { FeaturedProducts } from '@/components/home/FeaturedProducts'
@@ -33,6 +34,7 @@ export function HomePage() {
       <IntroSection />
       <FeaturedProducts />
       <QualitySection />
+      <CertificationStrip />
       <GlobalMarkets />
       <WhyChoose />
       <ExportProcess />
