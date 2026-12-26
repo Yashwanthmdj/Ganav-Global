@@ -9,7 +9,7 @@ export const brand = {
   tagline: 'From Indian Roots to Global Markets.',
   shortDescription:
     'Premium spices, botanical powders and natural ingredients. Carefully sourced, independently tested and prepared for global markets.',
-  email: '',
+  email: 'ganavglobalexport@gmail.com',
   phone: '',
   whatsapp: '',
   hours: 'Monday to Friday, 9:30–18:30 IST',

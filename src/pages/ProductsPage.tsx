@@ -49,8 +49,8 @@ export function ProductsPage() {
             Search the catalogue or filter by form. Values that have not been agreed for a buyer are marked available upon request.
           </p>
         </div>
-        <div className="mt-12 flex flex-col gap-6 border-y border-forest/10 py-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Product categories">
+        <div className="mt-12 flex flex-col gap-6 border-y border-forest/10 py-6 xl:flex-row xl:items-center xl:justify-between">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Product categories">
             {['All', ...categories].map((item) => (
               <button
                 key={item}
