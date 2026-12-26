@@ -14,14 +14,14 @@ export const brand = {
   whatsapp: '',
   hours: 'Monday to Friday, 9:30–18:30 IST',
   address: {
-    line1: '',
-    line2: '',
-    city: '',
-    region: '',
-    postalCode: '',
+    line1: '851, Near Patharphod Darwaja',
+    line2: 'Sharda Chowk, Jalalpura',
+    city: 'Nagpur',
+    region: 'Maharashtra',
+    postalCode: '440002',
     country: 'India',
   },
-  mapEmbedUrl: '',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=Patharphod%20Darwaja%2C%20Jalalpura%2C%20Nagpur%2C%20Maharashtra%20440002&z=15&output=embed',
   social: {
     linkedin: '',
     instagram: '',
@@ -60,5 +60,5 @@ export function hasPublishedAddress(source: BrandSettings = brand) {
 }
 
 export function isMapEmbed(url: string) {
-  return /^https:\/\/www\.google\.com\/maps\/embed\?/.test(url)
+  return /^https:\/\/www\.google\.com\/maps\/embed\?/.test(url) || /^https:\/\/maps\.google\.com\/maps\?.*output=embed/.test(url)
 }

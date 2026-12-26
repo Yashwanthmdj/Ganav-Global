@@ -55,7 +55,10 @@ export function useProducts() {
       .order('sort_order')
       .then(({ data, error }) => {
         if (cancelled || error || !data?.length) return
-        setItems(data.map((row) => mapProduct(row as Record<string, unknown>)))
+        const remote = data.map((row) => mapProduct(row as Record<string, unknown>))
+        const slugs = new Set(remote.map((product) => product.slug))
+        const merged = [...remote, ...localProducts.filter((product) => !slugs.has(product.slug))]
+        setItems(merged.sort((a, b) => a.sortOrder - b.sortOrder))
       })
     return () => {
       cancelled = true
