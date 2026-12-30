@@ -9,12 +9,15 @@ import { contactSchema, dialPrefix, type ContactFormValues, type InquiryPayload 
 import { Seo } from '@/components/seo/Seo'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { Button } from '@/components/ui/Button'
+import { SendDirect } from '@/components/ui/SendDirect'
+import { isSupabaseConfigured } from '@/lib/supabase'
 
 export function ContactPage() {
   const { brand } = useContent()
   const started = useRef(Date.now())
   const [reference, setReference] = useState('')
   const [formError, setFormError] = useState('')
+  const [handoff, setHandoff] = useState<{ payload: InquiryPayload; failure?: string } | null>(null)
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
@@ -59,11 +62,16 @@ export function ContactPage() {
       consent: true,
       honeypot: '',
     }
+    if (!isSupabaseConfigured) {
+      setHandoff({ payload })
+      return
+    }
     try {
       const result = await submitInquiry(payload)
       setReference(result.reference)
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : 'The message could not be saved.')
+      const reason = (error instanceof Error ? error.message : 'The message could not be saved.').replace(/inquiry/g, 'message').replace(/inquiries/g, 'messages')
+      setHandoff({ payload, failure: `${reason} You can still send it to us directly.` })
     }
   }
 
@@ -145,7 +153,9 @@ export function ContactPage() {
               <p className="mt-4 text-forest/75">Reference {reference}. Use it if you write again.</p>
             </div>
           ) : (
-            <form className="grid gap-6" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+            <>
+            {handoff && <SendDirect payload={handoff.payload} failure={handoff.failure} onEdit={() => setHandoff(null)} />}
+            <form className="grid gap-6" hidden={Boolean(handoff)} style={handoff ? { display: "none" } : undefined} onSubmit={form.handleSubmit(onSubmit)} noValidate>
               <div className="absolute -left-[9999px]" aria-hidden="true">
                 <label htmlFor="contact-website">Website</label>
                 <input id="contact-website" tabIndex={-1} autoComplete="off" {...form.register('honeypot')} />
@@ -207,6 +217,7 @@ export function ContactPage() {
                 {form.formState.isSubmitting ? 'Sending…' : 'Send message'}
               </Button>
             </form>
+            </>
           )}
         </div>
       </div>

@@ -9,6 +9,8 @@ import { dialPrefix, inquirySchema, type InquiryFormValues, type InquiryPayload 
 import { Seo } from '@/components/seo/Seo'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { Button } from '@/components/ui/Button'
+import { SendDirect } from '@/components/ui/SendDirect'
+import { isSupabaseConfigured } from '@/lib/supabase'
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null
@@ -27,6 +29,7 @@ export function InquirePage() {
   const [fileError, setFileError] = useState('')
   const [formError, setFormError] = useState('')
   const [reference, setReference] = useState('')
+  const [handoff, setHandoff] = useState<{ payload: InquiryPayload; failure?: string } | null>(null)
   const requested = params.get('product') || ''
   const documentName = params.get('document') || ''
   const sample = params.get('sample') === '1'
@@ -77,35 +80,40 @@ export function InquirePage() {
         return
       }
     }
+    const product = products.find((item) => item.slug === values.productSlug)
+    const payload: InquiryPayload = {
+      kind: 'inquiry',
+      fullName: values.fullName,
+      companyName: values.companyName,
+      email: values.email,
+      phone: `${dialPrefix(values.dialCode, values.dialCodeOther)} ${values.phone}`.trim(),
+      country: values.country,
+      productSlug: values.productSlug,
+      productName: product?.name || 'Not listed',
+      quantity: Number(values.quantity),
+      quantityUnit: values.quantityUnit,
+      packaging: values.packaging,
+      destinationCountry: values.destinationCountry,
+      destinationPort: values.destinationPort || '',
+      incoterm: values.incoterm,
+      certifications: values.certifications,
+      requestSample: values.requestSample,
+      message: values.message || '',
+      specFilePath: null,
+      consent: true,
+      honeypot: '',
+    }
+    if (!isSupabaseConfigured) {
+      setHandoff({ payload })
+      return
+    }
     try {
       const specFilePath = file ? await uploadSpecFile(file) : null
-      const product = products.find((item) => item.slug === values.productSlug)
-      const payload: InquiryPayload = {
-        kind: 'inquiry',
-        fullName: values.fullName,
-        companyName: values.companyName,
-        email: values.email,
-        phone: `${dialPrefix(values.dialCode, values.dialCodeOther)} ${values.phone}`.trim(),
-        country: values.country,
-        productSlug: values.productSlug,
-        productName: product?.name || 'Not listed',
-        quantity: Number(values.quantity),
-        quantityUnit: values.quantityUnit,
-        packaging: values.packaging,
-        destinationCountry: values.destinationCountry,
-        destinationPort: values.destinationPort || '',
-        incoterm: values.incoterm,
-        certifications: values.certifications,
-        requestSample: values.requestSample,
-        message: values.message || '',
-        specFilePath,
-        consent: true,
-        honeypot: '',
-      }
-      const result = await submitInquiry(payload)
+      const result = await submitInquiry({ ...payload, specFilePath })
       setReference(result.reference)
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : 'The inquiry could not be saved.')
+      const reason = error instanceof Error ? error.message : 'The inquiry could not be saved.'
+      setHandoff({ payload, failure: `${reason} You can still send it to us directly.` })
     }
   }
 
@@ -137,7 +145,11 @@ export function InquirePage() {
             This form is for bulk supply. It asks for the product, the quantity and the destination so a quotation can be prepared against a real requirement.
           </p>
         </div>
-        <form className="grid gap-7" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+        <div>
+        {handoff && (
+          <SendDirect payload={handoff.payload} failure={handoff.failure} fileName={file?.name} onEdit={() => setHandoff(null)} />
+        )}
+        <form className="grid gap-7" hidden={Boolean(handoff)} style={handoff ? { display: "none" } : undefined} onSubmit={form.handleSubmit(onSubmit)} noValidate>
           <div className="absolute -left-[9999px]" aria-hidden="true">
             <label htmlFor="company-website">Company website</label>
             <input id="company-website" tabIndex={-1} autoComplete="off" {...form.register('honeypot')} />
@@ -288,6 +300,7 @@ export function InquirePage() {
             {form.formState.isSubmitting ? 'Sending inquiry…' : 'Send inquiry'}
           </Button>
         </form>
+        </div>
       </div>
     </section>
   )

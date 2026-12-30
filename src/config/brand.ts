@@ -10,8 +10,8 @@ export const brand = {
   shortDescription:
     'Premium spices, botanical powders and natural ingredients. Carefully sourced, independently tested and prepared for global markets.',
   email: 'ganavglobalexport@gmail.com',
-  phone: '',
-  whatsapp: '',
+  phone: '+91 85302 80062',
+  whatsapp: '+91 85302 80062',
   hours: 'Monday to Friday, 9:30–18:30 IST',
   address: {
     line1: '851, Near Patharphod Darwaja',

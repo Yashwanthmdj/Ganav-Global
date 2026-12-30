@@ -32,7 +32,7 @@ supabase functions deploy submit-inquiry
 
 The anon key is the only key used by the browser. The service-role key stays inside the edge function. Public visitors can submit an inquiry. They cannot read inquiries, private files, or change the catalogue. A certificate can be marked verified only when a PDF is stored.
 
-Until Supabase is connected, the catalogue still renders and the inquiry form explains that nothing was saved. It does not show a false success.
+Until Supabase is connected, or if saving fails, the Inquire and Contact forms do not save anything. After validation they show the buyer's details as plain text with "Send by WhatsApp" and "Send by email" buttons, and state clearly that nothing is sent until the buyer presses send in the app that opens. They never show a false success.
 
 ## Administration
 
